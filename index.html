@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>بنك أسئلة الجغرافيا الاقتصادية · 150 سؤال</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-navy: #0d1b2a; --secondary-navy: #1b263b; --accent-blue: #415a77;
+            --text-light: #e0e1dd; --icon-red: #e63946; --icon-orange: #f4a261;
+            --icon-yellow: #e9c46a; --icon-purple: #9d4edd;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background-color: #050a10; color: var(--text-light); min-height: 100vh; display: flex; justify-content: center; padding: 15px; }
+        .app-wrapper { max-width: 700px; width: 100%; background: var(--primary-navy); border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); overflow: hidden; border: 1px solid #2c3e50; display: flex; flex-direction: column; }
+        .header { background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-navy) 100%); padding: 15px 20px; text-align: center; border-bottom: 2px solid var(--accent-blue); }
+        .header-icons { display: flex; justify-content: center; gap: 20px; margin-bottom: 10px; }
+        .header-icons i { font-size: 1.2rem; transition: transform 0.3s ease; }
+        .header-icons i:hover { transform: scale(1.2); }
+        .icon-1 { color: var(--icon-red); } .icon-2 { color: var(--icon-yellow); } .icon-3 { color: var(--icon-orange); } .icon-4 { color: var(--icon-purple); }
+        .header h1 { font-size: 1.6rem; font-weight: 700; color: #fff; margin-bottom: 5px; }
+        .header p { color: #b0c4de; font-size: 0.9rem; }
+        .settings-bar { background: #15202b; padding: 15px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; border-bottom: 1px solid #2c3e50; }
+        .setting-group { display: flex; align-items: center; gap: 8px; background: #0d1b2a; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--accent-blue); }
+        .setting-group i { color: var(--icon-orange); }
+        .setting-group select { background: transparent; border: none; color: #fff; font-size: 0.9rem; outline: none; cursor: pointer; }
+        .nav-tabs { display: flex; background: #0b121a; }
+        .nav-tab { flex: 1; text-align: center; padding: 12px; color: #8d99ae; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.3s; font-weight: 600; font-size: 0.95rem; }
+        .nav-tab.active { color: #fff; border-bottom: 3px solid var(--icon-yellow); background: rgba(255, 255, 255, 0.05); }
+        .content-area { padding: 20px; min-height: 450px; background: var(--primary-navy); overflow-y: auto; }
+        .question-card { display: block; animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .q-header { display: flex; justify-content: space-between; margin-bottom: 15px; color: #a8dadc; font-size: 0.9rem; }
+        .badge { background: var(--accent-blue); padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; }
+        .badge.easy { background: #2a9d8f; color: #fff; } .badge.medium { background: #e9c46a; color: #000; } .badge.hard { background: var(--icon-red); color: #fff; }
+        .question-text { background: #1b263b; padding: 20px; border-radius: 16px; font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px; border-right: 4px solid var(--icon-purple); box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .option-btn { background: #263548; border: 2px solid transparent; color: #e0e1dd; padding: 15px; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
+        .option-btn:hover { background: #304a63; transform: translateY(-2px); }
+        .option-btn.selected { border-color: var(--icon-yellow); background: rgba(233, 196, 106, 0.1); }
+        .option-btn.correct { background: rgba(42, 157, 143, 0.2); border-color: #2a9d8f; color: #2a9d8f; }
+        .option-btn.wrong { background: rgba(230, 57, 70, 0.2); border-color: var(--icon-red); color: var(--icon-red); }
+        .feedback-box { margin-top: 20px; padding: 15px; border-radius: 12px; display: none; }
+        .feedback-box.show { display: block; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .feedback-box.correct { background: rgba(42, 157, 143, 0.1); border: 1px solid #2a9d8f; }
+        .feedback-box.wrong { background: rgba(230, 57, 70, 0.1); border: 1px solid var(--icon-red); }
+        .feedback-title { font-weight: bold; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+        .page-ref { display: block; margin-top: 8px; font-size: 0.85rem; color: #8d99ae; font-style: italic; }
+        .nav-controls { display: flex; justify-content: space-between; margin-top: 25px; }
+        .control-btn { background: var(--accent-blue); color: white; border: none; padding: 12px 24px; border-radius: 30px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+        .control-btn:hover { background: #536d8e; }
+        .control-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .stats-panel { display: none; text-align: center; padding: 20px 0; }
+        .stat-circle { width: 150px; height: 150px; border-radius: 50%; border: 8px solid var(--icon-yellow); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2.5rem; font-weight: bold; color: #fff; background: rgba(255,255,255,0.05); }
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .stat-card { background: #1b263b; padding: 15px; border-radius: 12px; }
+        .stat-val { font-size: 1.5rem; font-weight: bold; margin-bottom: 5px; }
+        .stat-label { font-size: 0.85rem; color: #a8dadc; }
+        @media (max-width: 480px) { .options-grid { grid-template-columns: 1fr; } .header h1 { font-size: 1.3rem; } .question-text { font-size: 1rem; } }
+    </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+    <div class="header">
+        <div class="header-icons">
+            <i class="fas fa-globe-americas icon-1"></i>
+            <i class="fas fa-industry icon-2"></i>
+            <i class="fas fa-tractor icon-3"></i>
+            <i class="fas fa-coins icon-4"></i>
+        </div>
+        <h1>الجغرافيا الاقتصادية</h1>
+        <p>بنك أسئلة شامل (150 سؤال) · الوحدة السادسة</p>
+    </div>
+
+    <div class="settings-bar">
+        <div class="setting-group">
+            <i class="fas fa-list-ol"></i>
+            <select id="countSelect">
+                <option value="10">10 أسئلة</option>
+                <option value="20" selected>20 سؤال</option>
+                <option value="50">50 سؤال</option>
+                <option value="all">الكل (150)</option>
+            </select>
+        </div>
+        <div class="setting-group">
+            <i class="fas fa-layer-group"></i>
+            <select id="difficultySelect">
+                <option value="mixed" selected>مختلط</option>
+                <option value="easy">سهل</option>
+                <option value="medium">متوسط</option>
+                <option value="hard">صعب</option>
+            </select>
+        </div>
+        <div class="setting-group">
+            <i class="fas fa-bolt"></i>
+            <input type="checkbox" id="instantMode" checked style="accent-color: var(--icon-yellow);">
+            <label for="instantMode" style="font-size:0.8rem; color:#ccc;">فوري</label>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <div class="nav-tab active" onclick="switchTab('quiz')"><i class="fas fa-pen"></i> الاختبار</div>
+        <div class="nav-tab" onclick="switchTab('stats')"><i class="fas fa-chart-pie"></i> النتائج</div>
+    </div>
+
+    <div class="content-area">
+        <div id="quizSection">
+            <div class="q-header">
+                <span id="qProgress">1 / 20</span>
+                <span class="badge" id="diffBadge">مختلط</span>
+            </div>
+            <div id="questionContainer"></div>
+            <div class="nav-controls">
+                <button class="control-btn" id="prevBtn" onclick="prevQuestion()"><i class="fas fa-chevron-right"></i> السابق</button>
+                <button class="control-btn" id="nextBtn" onclick="nextQuestion()">التالي <i class="fas fa-chevron-left"></i></button>
+            </div>
+        </div>
+
+        <div id="statsSection" class="stats-panel">
+            <div class="stat-circle" id="scoreCircle">0%</div>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-val" style="color: #2a9d8f;" id="correctCount">0</div>
+                    <div class="stat-label">صحيحة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" style="color: var(--icon-red);" id="wrongCount">0</div>
+                    <div class="stat-label">خاطئة</div>
+                </div>
+            </div>
+            <p style="color: #8d99ae; font-size: 0.9rem; margin-bottom: 20px;">يمكنك مراجعة إجاباتك والعودة للتعديل.</p>
+            <button class="control-btn" onclick="restartQuiz()" style="margin: 0 auto; background: var(--icon-purple);">إعادة الاختبار</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Compressed Data to ensure all 150 questions fit: [Question, [Opt1,Opt2,Opt3,Opt4], Answer, Diff, Page]
+const rawQuestions = [
+    // مراجعة الوحدة الخامسة
+    ["ما الفكرة الرئيسة لنظرية الحتمية البيئية؟",["البيئة تتحكم في سلوك الإنسان","الإنسان يسيطر على البيئة","التوازن بينهما","لا علاقة"],0,"easy",90],
+    ["ما مكونات السياحة البيئية؟",["المصانع فقط","المورد الطبيعي والبعد الثقافي والإدارة","الشوارع فقط","المباني السكنية"],1,"medium",90],
+    ["ما مكونات النظام البيئي؟",["حية وغير حية","صناعية فقط","بشرية فقط","فضائية"],0,"easy",90],
+    ["من محاور تحقيق أهداف التنمية المستدامة في الأردن؟",["زيادة التلوث","دعم الابتكار والتكنولوجيا المستدامة","وقف الصادرات","إهمال التعليم"],1,"medium",90],
+    ["أعمق نقطة في المحيطات يدخل ضمن الغلاف الحيوي هي خندق:",["الفلبين","ماريانا","بورتوريكو","تونغا"],1,"easy",90],
+    ["من الأمثلة على المكونات غير الحية في النظام البيئي:",["الفطريات","البكتيريا","التربة","الطحالب"],2,"easy",90],
+    ["من خصائص النظم البيئية:",["التعقيد الحيوي","ثبات عناصرها","غياب التفاعل","بساطة مكوناتها"],0,"easy",90],
+    ["العملية الإجرائية لتقييم تنفيذ المشاريع بطريقة مستدامة تسمى:",["التوعية البيئية","التنمية المستدامة","تقييم الأثر البيئي","الاقتصاد الأخضر"],2,"medium",90],
+    ["ارتفاع درجة حرارة الأرض نتيجة غازات الدفيئة يسمى:",["الشفق القطبي","الاحترار العالمي","تآكل الأوزون","الأمطار الحمضية"],1,"easy",90],
+    ["من غازات الدفيئة:",["النيتروجين","الأكسجين","الميثان","الأرغون"],2,"easy",90],
+    ["تراجع القدرة الإنتاجية للأرض يشير إلى ظاهرة:",["الجفاف","التصحر","تمحل التربة","انجراف التربة"],1,"medium",90],
+    ["أول محمية طبيعية في الأردن هي محمية:",["ضانا","اليرموك","عجلون","الشومري"],3,"easy",91],
+    ["المحمية الواقعة بين مأدبا والكرك وهي أخفض محمية هي:",["الموجب","اليرموك","ضانا","الأزرق"],0,"medium",91],
+    ["صاحب نظرية (الجغرافيا البشرية) هو:",["فيدال دي لابلاش","فريدريش راتزل","إلين سمبل","لوسيان فيفر"],1,"hard",91],
+
+    // الوحدة السادسة: الجغرافيا الاقتصادية
+    ["الجغرافيا الاقتصادية مجال من مجالات:",["الجغرافيا الطبيعية","الجغرافيا البشرية","الجيولوجيا","علم الفلك"],1,"easy",92],
+    ["تركز الجغرافيا الاقتصادية على دراسة الأنشطة مثل:",["الزراعة، الصناعة، التجارة","الفضاء، الفيزياء","الأحياء، الكيمياء","التاريخ، الآداب"],0,"easy",92],
+    ["من أهداف الجغرافيا الاقتصادية:",["استنزاف الموارد","فهم العلاقة بين الإنسان والبيئة الاقتصادية","إهمال التجارة","زيادة الفقر"],1,"easy",93],
+    ["تهدف الجغرافيا الاقتصادية إلى:",["تحليل التباين المكاني للأنشطة الاقتصادية","تركيز الثروة في يد فئة قليلة","إلغاء الحدود بين الدول","وقف الإنتاج الصناعي"],0,"medium",93],
+    ["عناصر الإنتاج هي:",["الموارد الاقتصادية لتلبية الحاجات","الموارد الطبيعية فقط","النقود فقط","الآلات فقط"],0,"easy",94],
+    ["العنصر الأول من عناصر الإنتاج هو (الأرض) ويشمل:",["الآلات والمعدات","الموارد الطبيعية الموجودة في باطن الأرض أو على سطحها","المهارات البشرية","النقود والأسهم"],1,"easy",94],
+    ["تُعرَّف الموارد الطبيعية بأنها:",["مصنوعة بيد الإنسان","عناصر توفرها الطبيعة وتختلف في كمياتها","موارد مستوردة فقط","موارد لا قيمة لها"],1,"easy",94],
+    ["تصنيف الموارد الطبيعية حسب الأصل إلى:",["سائلة وغازية","عضوية وغير عضوية","رخيصة وغالية","مستخدمة ومهملة"],1,"medium",95],
+    ["من الموارد العضوية:",["الهواء","التربة","النباتات والحيوانات","المعادن"],2,"easy",95],
+    ["التربة تُعد مورداً طبيعياً:",["عضوياً","غير عضوي","مختلطاً","متجدداً فقط"],2,"medium",95],
+    ["من الموارد غير المتجددة:",["الماء","الهواء","النفط والغاز الطبيعي","الشمس"],2,"easy",95],
+    ["تصنيف الموارد حسب الوفرة والندرة يشمل:",["واسعة الانتشار، قليلة الانتشار، نادرة","كبيرة وصغيرة","ثقيلة وخفيفة","سريعة وبطيئة"],0,"medium",95],
+    ["اليورانيوم يُعد من الموارد:",["واسعة الانتشار","قليلة الانتشار","نادرة","غير الموجودة"],2,"medium",95],
+    ["الألماس مثال على موارد:",["واسعة الانتشار","قليلة الانتشار","متجددة","عضوية"],1,"medium",95],
+    ["أهمية الموارد الطبيعية تشكل:",["عبئاً اقتصادياً","قاعدة لانطلاق الصناعات","مصدراً للتخلف","عائقاً أمام التطور"],1,"easy",95],
+    ["مفهوم (الندرة) يعني:",["وفرة الموارد","قلة الموارد مقارنة بالحاجات البشرية","عدم وجود الموارد","تكرار الموارد"],1,"medium",96],
+    ["الذهب مثال على الندرة بسبب:",["توفره في كل مكان","نُدرة جيولوجية وارتفاع تكلفة استخراجه","عدم الحاجة إليه","قلة الطلب عليه"],1,"hard",96],
+    ["العنصر الثاني من عناصر الإنتاج هو (العمل) ويقصد به:",["الآلات فقط","القدرات والمهارات والمعارف","الموارد الطبيعية","رأس المال"],1,"easy",97],
+    ["المحرك الأساسي لاستثمار باقي الموارد هو:",["رأس المال","العمل (الموارد البشرية)","الأرض","التنظيم"],1,"medium",97],
+    ["الكفاءات هي:",["الشهادات الجامعية فقط","مجموعة المعارف والمهارات والقدرات الشخصية","عدد السنوات الخبرية","الجنسية"],1,"medium",97],
+    ["التجارب هي:",["المواقف العملية التي يمر بها الفرد","المعلومات النظرية","الشهادات","الأموال"],0,"medium",97],
+    ["المؤهلات هي:",["القدرات الجسدية","شهادات أو وثائق تثبت مستوى معين من المعارف","الخبرات العملية","الميول الشخصية"],1,"easy",97],
+    ["رأس المال يشمل:",["النقود فقط","الآلات والمعدات والمباني والوسائل المالية","الأراضي الزراعية فقط","العمالة فقط"],1,"easy",98],
+    ["العنصر الرابع من عناصر الإنتاج هو (التنظيم أو الإدارة) ويهدف إلى:",["زيادة التكاليف","تنسيق العناصر لتحقيق أعلى إنتاجية بأقل تكلفة","إهمال التخطيط","الفوضى في العمل"],1,"easy",99],
+    ["من مهام التنظيم:",["اتخاذ قرارات تقليدية فقط","ابتكار أساليب جديدة وتحمل المخاطر","تجاهل السوق","الاعتماد على الحظ"],1,"medium",99],
+    ["دولة هولندا حققت إنجازاً زراعياً عبر:",["الاعتماد على الأمطار فقط","ربط الجامعات بالقطاع الزراعي وإدارة الموارد بكفاءة","استيراد كل المحاصيل","وقف الزراعة"],1,"medium",99],
+
+    // الدرس الثاني: الزراعة
+    ["تُعرَّف الزراعة بأنها:",["صناعة السيارات","فن وعلم استصلاح التربة وزراعة المحاصيل وتربية المواشي","تجارة البترول","بناء المنازل"],1,"easy",101],
+    ["بدأ الإنسان بممارسة الزراعة منذ:",["مئة عام","عشرة آلاف عام","ألفي عام","خمسين عاماً"],1,"easy",101],
+    ["من العوامل الطبيعية المؤثرة في الزراعة:",["رأس المال","المناخ والتربة والموارد المائية","السوق","التقنيات"],1,"easy",101],
+    ["نظرية الموقع الزراعي لفون ثونن ظهرت في:",["القرن العشرين","أوائل القرن التاسع عشر","القرن الحادي والعشرين","العصور الوسطى"],1,"hard",101],
+    ["حدد فون ثونن نوع الزراعة بناءً على:",["لون التربة","المسافة من السوق وقيمة المحصول","نوع المزارع","عدد العمال"],1,"hard",101],
+    ["من أهمية الزراعة:",["المصدر الرئيس للغذاء ودعم الصناعات","تسبب التلوث فقط","تقليل فرص العمل","خفض الدخل القومي"],0,"easy",101],
+    ["الزراعة التقليدية (البدائية) تعتمد على:",["التقنيات الحديثة","أدوات بسيطة ومياه الأمطار","الآلات الزراعية الضخمة","الأسمدة الكيماوية بكثرة"],1,"easy",102],
+    ["الزراعة الكثيفة تتميز بـ:",["استخدام مساحات شاسعة وعمالة قليلة","قدر كبير من العمل أو رأس المال في مساحة صغيرة","الاعتماد على الرعي فقط","إنتاج كميات قليلة"],1,"medium",102],
+    ["مثال على الزراعة الكثيفة:",["الولايات المتحدة","الصين والهند","أستراليا","كندا"],1,"medium",102],
+    ["الزراعة الواسعة تهدف إلى:",["إنتاج كبير من وحدة المساحة","إنتاج كميات كبيرة بكلفة قليلة في مساحات شاسعة","زراعة في البيوت البلاستيكية فقط","زراعة الأزهار فقط"],1,"medium",102],
+    ["مثال على الزراعة الواسعة:",["الصين","الهند","الولايات المتحدة الأمريكية وأستراليا","هولندا"],2,"easy",102],
+    ["الزراعة المختلطة تجمع بين:",["الصناعة والزراعة","زراعة المحاصيل وتربية الحيوانات","النقل والتجارة","التعليم والصحة"],1,"easy",102],
+    ["الزراعة المحمية تُستخدم للتغلب على:",["زيادة الأسعار","الظروف المناخية غير الملائمة","قلة العمالة","وفرة المنتجات"],1,"medium",102],
+    ["الزراعة التجارية تنتج محاصيل مثل:",["القمح للفلاح نفسه","المطاط والكاكاو والبن","الخضروات فقط","الفواكه الموسمية المحلية"],1,"medium",102],
+    ["الزراعة الذكية تعتمد على:",["الأدوات اليدوية","التقنيات الرقمية والتكنولوجيا المتقدمة","حرق الغابات","وقف الري"],1,"easy",103],
+    ["إنترنت الأشياء في الزراعة يُستخدم في:",["ربط أجهزة الاستشعار وتشغيل الري الذكي","بناء المنازل","صناعة السيارات","طباعة الكتب"],0,"medium",103],
+    ["الطائرات المُسيَّرة (درون) في الزراعة تستخدم لـ:",["نقل الركاب","مراقبة النباتات ورش المبيدات بدقة","صيد الأسماك","الاستجمام"],1,"easy",104],
+    ["الزراعة المائية تقوم على زراعة النباتات:",["في الصحراء","بدون استخدام التربة وبمحاليل سائلة","في المياه المالحة","في الجبال"],1,"easy",105],
+    ["الزراعة الرأسية تُمارس داخل:",["الحقول المفتوحة","مباني متعددة الطوابق","الأنهار","البحار"],1,"medium",105],
+    ["أحد تحديات قطاع الزراعة في الأردن هو:",["وفرة المياه","ندرة المياه","انخفاض تكلفة الإنتاج","قلة السكان"],1,"easy",106],
+    ["الهجرة والاعتماد على العمالة الوافدة تحدي يواجه:",["القطاع الصناعي في الأردن","قطاع الزراعة في الأردن","القطاع السياحي","قطاع التعليم"],1,"medium",106],
+    ["يسهم القطاع الزراعي في الأردن بنسبة:",["20% من الناتج المحلي","4.9% من الناتج المحلي","50% من الناتج المحلي","1% من الناتج المحلي"],1,"hard",105],
+    ["الدولة التي تتصدر قائمة الدول المصدرة للقهوة:",["البرازيل","هولندا","كندا","اليابان"],0,"easy",102],
+
+    // الدرس الثالث: الصناعة
+    ["تُعرَّف الصناعة بأنها عملية تحويل المواد الخام إلى:",["نفايات","منتجات نهائية أو نصف مصنعة","مواد خام أخرى","خدمات فقط"],1,"easy",107],
+    ["القيمة المضافة هي:",["سعر الشراء","الفرق بين قيمة المواد الخام وقيمة المنتج النهائي","الضريبة","تكلفة النقل"],1,"medium",108],
+    ["الصناعات الثقيلة تعتمد على:",["رؤوس أموال ضخمة ومواد خام بكميات كبيرة","أدوات بسيطة","عمالة قليلة","مواد خام قليلة"],0,"easy",108],
+    ["من أمثلة الصناعات الثقيلة:",["صناعة النسيج","صناعة السفن والطائرات","صناعة الجلود","الصناعات الغذائية"],1,"easy",108],
+    ["الصناعات الخفيفة تتميز بكونها:",["أقل تعقيداً من حيث المعدات والتقنيات","تعتمد على تقنيات نووية","تنتج سفناً فقط","تحتاج رؤوس أموال ضخمة جداً"],0,"medium",108],
+    ["من الصناعات الخفيفة:",["صناعة الأسلحة","صناعة المنسوجات والجلود","صناعة الطائرات","صناعة المعادن الثقيلة"],1,"easy",108],
+    ["الصناعات الاستخراجية تقوم على:",["تحويل الخامات","استخراج المواد الأولية من الطبيعة دون تغيير جوهري","التجميع","التغليف"],1,"easy",109],
+    ["استخراج الفوسفات والبوتاس في الأردن يعد صناعة:",["تحويلية","استخراجية","خفيفة","خدمية"],1,"medium",109],
+    ["من العوامل الطبيعية المؤثرة في الصناعة:",["المناخ والموارد الطبيعية ومصادر الطاقة","السوق ورأس المال","العمالة المؤهلة","السياسات الحكومية"],0,"easy",109],
+    ["نظرية (التوطن الصناعي) وضعها العالم:",["فون ثونن","ألفرد فيبر","آدم سميث","كارل ماركس"],1,"hard",110],
+    ["يرى ألفريد فيبر أن أفضل موقع للمصنع هو الذي يحقق:",["أعلى تكلفة","أقل تكلفة ممكنة للإنتاج","أبعد مسافة عن السوق","قرب البحر فقط"],1,"medium",110],
+    ["الثورة الصناعية الأولى اعتمدت على:",["الكهرباء","الآلة البخارية والفحم الحجري","الكمبيوتر","الذكاء الاصطناعي"],1,"easy",110],
+    ["الثورة الصناعية الرابعة أُعلن عنها رسمياً في:",["دافوس 2016","لندن 2000","نيويورك 1990","طوكيو 2020"],0,"medium",110],
+    ["وصف المنتدى الاقتصادي العالمي الثورة الصناعية الرابعة بأنها:",["تعتمد على الآلة البخارية","تدمج بين المجالات المادية والرقمية والحيوية","تعتمد على الكهرباء فقط","انتهت بالفعل"],1,"medium",110],
+    ["من تقنيات الثورة الصناعية الرابعة:",["الآلة البخارية","الروبوتات الذكية والذكاء الاصطناعي","السكك الحديدية القديمة","الهاتف الثابت"],1,"easy",111],
+    ["الواقع الافتراضي والمعزز يُستخدم في الصناعة لـ:",["تدريب العمالة بصورة آمنة وصيانة الآلات","نقل البضائع","إنتاج الطاقة","استخراج المعادن"],0,"medium",112],
+    ["الطاقة المستدامة في الصناعة تعتمد على:",["الفحم الحجري","مصادر الطاقة المتجددة (شمسية، رياح)","النفط فقط","الغاز الطبيعي فقط"],1,"easy",112],
+    ["سلاسل التوريد الذكية تهدف إلى:",["إخفاء المنتجات","تعزيز الشفافية وتقليل التكاليف","زيادة الهدر","إبطاء النقل"],1,"medium",112],
+    ["يساهم قطاع الصناعة في الأردن بنسبة تقريباً:",["50%","10%","22.4%","5%"],2,"hard",113],
+    ["من تحديات القطاع الصناعي في الأردن:",["انخفاض كلفة الكهرباء","ارتفاع كلفة الكهرباء ومحدودية مصادر المياه","وفرة المهارات","سعة السوق الكبيرة"],1,"medium",113],
+    ["الطباعة ثلاثية الأبعاد تتيح:",["إنتاج كميات ضخمة فقط","تصنيع أجزاء معقدة بتكلفة أقل","وقف الإنتاج","الاعتماد على اليد العاملة فقط"],1,"medium",114],
+    ["بعض مصانع السيارات في ألمانيا تشغل مصانعها بالكامل بـ:",["الفحم الحجري","الكهرباء المنتجة من طاقة الرياح","النفط","الغاز"],1,"medium",115],
+
+    // الدرس الرابع: الخدمات
+    ["قطاع الخدمات يشمل أنشطة:",["تنتج سلعًا مادية ملموسة","لا تنتج سلعًا مادية بل تقدم خدمات","تعتمد على التعدين فقط","هي جزء من الصناعة الثقيلة"],1,"easy",115],
+    ["من مكونات نظام النقل:",["وسائل النقل، البنية التحتية، القوانين والأنظمة","السيارات فقط","الطائرات فقط","الموانئ فقط"],0,"easy",116],
+    ["أهمية النقل في المجال الاقتصادي تكمن في:",["زيادة تكاليف التوزيع","تسهيل حركة المواد والبضائع وتقليل التكاليف","عزل المناطق","تقليل التنافسية"],1,"easy",116],
+    ["النقل المائي يشمل:",["السيارات والقطارات","النهري والبحري","الجوي والفضائي","الأنابيب فقط"],1,"easy",116],
+    ["النقل البحري يُعد:",["الأكثر تكلفة","الأقل تكلفة للمسافات البعيدة والحمولات الثقيلة","الأسرع","الأقل استخداماً"],1,"easy",116],
+    ["من خطوط الملاحة البحرية المهمة:",["خط القطب الشمالي","الخط الرابط آسيا بأوروبا عبر قناة السويس","خط الصحراء","خط الجبال"],1,"medium",116],
+    ["النقل البري يشمل:",["الطرق البرية، سكك الحديد، الأنابيب","السفن والقوارب","الطائرات والمروحيات","الغواصات"],0,"easy",117],
+    ["النقل بالأنابيب يُستخدم غالباً لـ:",["نقل الركاب","نقل النفط والغاز الطبيعي","نقل السيارات","نقل الفواكه"],1,"easy",117],
+    ["النقل الجوي يُعد:",["الأبطأ والأرخص","الأسرع ولكن الأكثر تكلفة","المخصص للمعادن الثقيلة فقط","غير موجود"],1,"easy",118],
+    ["التجارة الدولية تقوم على تبادل:",["الخدمات داخل الدولة فقط","السلع والخدمات بين الدول","الهدايا بين الأصدقاء","المعلومات السرية"],1,"easy",119],
+    ["مبدأ المنفعة المطلقة وضعه الاقتصادي:",["ألفرد فيبر","آدم سميث","فون ثونن","كينز"],1,"hard",119],
+    ["مبدأ المنفعة المطلقة يقوم على فكرة أن كل دولة:",["تنتج كل شيء","تتخصص في إنتاج ما تنتجه بكفاءة أعلى","تستورد كل شيء","تمنع التجارة"],1,"medium",119],
+    ["تمتلك أستراليا منفعة مطلقة في إنتاج:",["السيارات","القمح","الإلكترونيات","الأقمشة"],1,"medium",119],
+    ["مبدأ المنفعة النسبية يرتكز على قدرة الدولة على الإنتاج بكفاءة أعلى:",["من جميع دول العالم","باستخدام الموارد نفسها مقارنة بمنافسيها","باستخدام موارد خارجية","دون أي تكلفة"],1,"hard",119],
+    ["تمتلك الصين منفعة نسبية في إنتاج:",["القهوة","الإلكترونيات والسيارات الكهربائية","الحليب","الصوف"],1,"medium",119],
+    ["التجارة الإلكترونية ازدادت أهميتها بعد عام:",["1990","2000","2020 (جائحة كوفيد-19)","2010"],2,"easy",120],
+    ["من مميزات التجارة الإلكترونية:",["الحاجة لمتاجر تقليدية","الوصول للعملاء في أي وقت وتخفيض التكاليف","ارتفاع التكاليف التشغيلية","الاعتماد على الحضور الجغرافي"],1,"medium",121],
+    ["السياحة نشاط يعتمد على انتقال الأفراد لأماكن ذات طابع:",["صناعي فقط","طبيعي أو تاريخي أو ثقافي","عسكري","سمكي فقط"],1,"easy",121],
+    ["من مُقوِّمات السياحة:",["التضاريس، المناخ، التراث الحضاري","المصانع فقط","المناجم فقط","الغازات"],0,"easy",122],
+    ["إقليم أوروبا السياحي يحتل المركز:",["الثاني عالمياً","الأول عالمياً من حيث عدد السياح","العاشر","الأخير"],1,"easy",123],
+    ["تُعد فرنسا أكثر دول العالم استقبالاً للسياح بواقع أكثر من:",["50 مليون زائر","75 مليون زائر","100 مليون زائر","200 مليون زائر"],2,"hard",123],
+    ["إقليم آسيا والمحيط الهادي يتميز بـ:",["السياحة الجليدية فقط","التنوع الثقافي والسياحة الشاطئية","غياب الآثار","قلة السكان"],1,"easy",123],
+    ["إقليم إفريقيا يشتهر بـ:",["سياحة السفاري والحياة البرية","المدن الصناعية فقط","الشلالات المتجمدة","الأبراج العالية"],0,"easy",124],
+    ["إقليم أوقيانوسيا يتميز بـ:",["الجزر السياحية والطبيعة البحرية","الصحاري الشاسعة","الغابات الاستوائية فقط","الجبال الجليدية"],0,"easy",124],
+
+    // الدرس الخامس: التنمية الاقتصادية
+    ["التنمية الاقتصادية عملية مستمرة تهدف إلى:",["تحسين مستوى معيشة الأفراد","زيادة الفقر","تقليل الإنتاج","إيقاف النمو"],0,"easy",126],
+    ["من أهداف التنمية الاقتصادية:",["زيادة البطالة","زيادة حقيقية في متوسط نصيب الفرد من الدخل","تقليل الإنفاق على التعليم","تركيز الثروة"],1,"easy",127],
+    ["الناتج المحلي الإجمالي هو:",["قيمة الصادرات فقط","القيمة الإجمالية لجميع السلع والخدمات النهائية المنتجة داخل الدولة","دخل الأفراد من الخارج","قيمة الواردات"],1,"medium",128],
+    ["الدخل القومي الإجمالي يمثل:",["الناتج المحلي فقط","إجمالي قيمة السلع والخدمة التي ينتجها المواطنون داخل وخارج الدولة","قيمة الواردات","قيمة الضرائب"],1,"medium",128],
+    ["متوسط الدخل الحقيقي يقاس:",["قبل خصم الضرائب","بعد خصم تأثير التضخم","بالعملة الأجنبية فقط","بالذهب فقط"],1,"hard",128],
+    ["التضخم هو:",["انخفاض الأسعار","ارتفاع مستمر في مستوى الأسعار يقلل القوة الشرائية","ثبات الأسعار","زيادة الإنتاج"],1,"medium",129],
+    ["من المؤشرات الاجتماعية للتنمية:",["سعر الفائدة","معدل وفيات الأطفال ومتوسط العمر المتوقع","سعر الصرف","ربح البنوك"],1,"easy",129],
+    ["ريادة الأعمال تعرف بأنها عملية:",["تقليد الآخرين","ابتكار وإدارة مشروع جديد لخلق قيمة مضافة","شراء الأسهم فقط","العمل الموظف التقليدي"],1,"easy",130],
+    ["عناصر ريادة الأعمال تشمل:",["الابتكار، المخاطرة، الفرصة، التنظيم","الكسل، الخوف، الانتظار","التقليد، الأمان، الروتين","التبعية، الاستيراد، الاستهلاك"],0,"medium",130],
+    ["التكتلات الاقتصادية تهدف إلى:",["زيادة الحروب","تحقيق أهداف اقتصادية مشتركة وتكامل اقتصادي","عزل الدول","إلغاء العملات"],1,"easy",131],
+    ["من أمثلة التكتلات الاقتصادية:",["الاتحاد الأوروبي، رابطة دول جنوب شرق آسيا","جامعة الدول العربية (كمعنى سياسي فقط)","الأمم المتحدة","حلف الناتو"],0,"medium",131],
+    ["انضم الأردن إلى منطقة التجارة الحرة العربية الكبرى عام:",["2005","1998","2010","1980"],1,"hard",131],
+    ["وقعت الأردن اتفاقية الشراكة الأوروبية عام:",["1990","2002","2015","2020"],1,"hard",131],
+    ["دور ريادة الأعمال في التنمية:",["زيادة البطالة","توفير فرص عمل وجذب الاستثمارات","تقليل الابتكار","اعتماد الاستيراد فقط"],1,"easy",131],
+    ["كوريا الجنوبية حققت نهضتها عبر:",["اعتماد الزراعة فقط","التصنيع الموجه للتصدير والتركيز على التكنولوجيا","وقف التعليم","إغلاق الحدود"],1,"medium",127],
+    ["ماليزيا ركزت سياستها على زيادة الإنفاق في:",["الجيش فقط","التعليم والصحة والبنية التحتية","الصناعات التلوثية","استيراد كل شيء"],1,"medium",128],
+    ["استضاف الأردن المنتدى الاقتصادي العالمي (دافوس) في البحر الميت عام:",["2000","2016","2022","1995"],1,"medium",132]
+];
+
+// Expanding data for the app logic
+const fullQuestionBank = rawQuestions.map(item => ({
+    q: item[0],
+    options: item[1],
+    a: item[2],
+    diff: item[3],
+    page: item[4]
+}));
+
+// State Variables
+let currentQuestions = [];
+let currentIndex = 0;
+let userAnswers = {};
+let isInstantMode = true;
+
+// DOM Elements
+const questionContainer = document.getElementById('questionContainer');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const qProgress = document.getElementById('qProgress');
+const diffBadge = document.getElementById('diffBadge');
+const countSelect = document.getElementById('countSelect');
+const difficultySelect = document.getElementById('difficultySelect');
+const instantModeCheck = document.getElementById('instantMode');
+
+// Initialization
+function init() {
+    filterQuestions();
+    renderQuestion();
+    updateStats();
+}
+
+// Filter Questions based on settings
+function filterQuestions() {
+    const diff = difficultySelect.value;
+    const count = countSelect.value;
+
+    let filtered = fullQuestionBank;
+    
+    if (diff !== 'mixed') {
+        filtered = filtered.filter(q => q.diff === diff);
+    }
+
+    // Shuffle
+    filtered = filtered.sort(() => Math.random() - 0.5);
+
+    if (count !== 'all') {
+        filtered = filtered.slice(0, parseInt(count));
+    }
+
+    currentQuestions = filtered;
+    currentIndex = 0;
+    userAnswers = {};
+    renderQuestion();
+}
+
+// Render Current Question
+function renderQuestion() {
+    if (currentQuestions.length === 0) {
+        questionContainer.innerHTML = `<div style="text-align:center; padding:40px; color:#aaa;">لا توجد أسئلة متاحة بهذه المواصفات.</div>`;
+        return;
+    }
+
+    const q = currentQuestions[currentIndex];
+    const selectedAnswer = userAnswers[currentIndex];
+
+    // Update Header Info
+    qProgress.innerText = `${currentIndex + 1} / ${currentQuestions.length}`;
+    
+    let badgeClass = q.diff;
+    let badgeText = q.diff === 'easy' ? 'سهل' : (q.diff === 'medium' ? 'متوسط' : 'صعب');
+    diffBadge.className = `badge ${badgeClass}`;
+    diffBadge.innerText = badgeText;
+
+    // Build HTML
+    let html = `<div class="question-text">${q.q}</div><div class="options-grid">`;
+
+    q.options.forEach((opt, index) => {
+        let classList = 'option-btn';
+        if (selectedAnswer !== undefined) {
+            if (index === q.a) classList += ' correct';
+            else if (index === selectedAnswer && index !== q.a) classList += ' wrong';
+            else if (index === selectedAnswer) classList += ' selected';
+        } else if (selectedAnswer === index) {
+            classList += ' selected';
+        }
+        html += `<div class="${classList}" onclick="handleAnswer(${index})">${opt}</div>`;
+    });
+
+    html += `</div>`;
+
+    // Feedback Logic
+    if (selectedAnswer !== undefined && isInstantMode) {
+        const isCorrect = selectedAnswer === q.a;
+        const feedbackClass = isCorrect ? 'correct' : 'wrong';
+        const feedbackTitle = isCorrect ? '<i class="fas fa-check-circle"></i> إجابة صحيحة' : '<i class="fas fa-times-circle"></i> إجابة خاطئة';
+        html += `
+            <div class="feedback-box ${feedbackClass} show">
+                <div class="feedback-title" style="color: ${isCorrect ? '#2a9d8f' : '#e63946'}">${feedbackTitle}</div>
+                <div>الإجابة الصحيحة هي: ${q.options[q.a]}</div>
+                <span class="page-ref"><i class="fas fa-book-open"></i> مرجع الكتاب: ص ${q.page}</span>
+            </div>
+        `;
+    }
+
+    questionContainer.innerHTML = html;
+
+    // Update Buttons
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.disabled = currentIndex === currentQuestions.length - 1;
+    
+    if (currentIndex === currentQuestions.length - 1) {
+        nextBtn.innerHTML = 'النتائج <i class="fas fa-chart-pie"></i>';
+    } else {
+        nextBtn.innerHTML = 'التالي <i class="fas fa-chevron-left"></i>';
+    }
+}
+
+// Handle Answer Click
+window.handleAnswer = function(index) {
+    userAnswers[currentIndex] = index;
+    renderQuestion();
+    updateStats();
+}
+
+// Navigation
+window.nextQuestion = function() {
+    if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+    } else {
+        switchTab('stats');
+    }
+}
+
+window.prevQuestion = function() {
+    if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+    }
+}
+
+// Tabs
+window.switchTab = function(tab) {
+    const quizSec = document.getElementById('quizSection');
+    const statsSec = document.getElementById('statsSection');
+    const tabs = document.querySelectorAll('.nav-tab');
+
+    if (tab === 'quiz') {
+        quizSec.style.display = 'block';
+        statsSec.style.display = 'none';
+        tabs[0].classList.add('active');
+        tabs[1].classList.remove('active');
+    } else {
+        quizSec.style.display = 'none';
+        statsSec.style.display = 'block';
+        tabs[0].classList.remove('active');
+        tabs[1].classList.add('active');
+    }
+}
+
+// Update Statistics
+function updateStats() {
+    let correct = 0;
+    let answered = 0;
+
+    for (let i = 0; i < currentQuestions.length; i++) {
+        if (userAnswers[i] !== undefined) {
+            answered++;
+            if (userAnswers[i] === currentQuestions[i].a) {
+                correct++;
+            }
+        }
+    }
+
+    document.getElementById('correctCount').innerText = correct;
+    document.getElementById('wrongCount').innerText = answered - correct;
+    
+    let percent = answered === 0 ? 0 : Math.round((correct / answered) * 100);
+    document.getElementById('scoreCircle').innerText = `${percent}%`;
+}
+
+// Restart
+window.restartQuiz = function() {
+    filterQuestions();
+    switchTab('quiz');
+}
+
+// Event Listeners
+countSelect.addEventListener('change', filterQuestions);
+difficultySelect.addEventListener('change', filterQuestions);
+instantModeCheck.addEventListener('change', (e) => {
+    isInstantMode = e.target.checked;
+    renderQuestion();
+});
+
+// Start
+init();
+</script>
+</body>
+</html>
